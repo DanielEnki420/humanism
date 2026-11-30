@@ -270,7 +270,7 @@ Alle Zahlen stammen aus Läufen vom 30.11.2026 auf dem letzten Commit des Branch
   - Kant: Druck von 1799, gemeinfrei.
   - Darwin: Biodiversity Heritage Library, gemeinfrei.
   - Herkunft laut Commit `dff1e3c`; die Lizenzseiten wurden in diesem Audit nicht erneut geöffnet.
-- **Code:** MIT. Die LICENSE nennt „Daniel Enki“, Meta-Autor und Byline nennen „Daniel Buttadauro“. Nicht geändert, weil das Daniels Entscheidung ist.
+- **Code:** MIT. Die LICENSE nannte „Daniel Enki“, Meta-Autor und Byline „Daniel Buttadauro“; auf Daniels Wunsch einheitlich „Daniel Buttadauro“.
 
 ## 7. Offene Risiken und Empfehlungen
 

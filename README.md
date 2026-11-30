@@ -60,7 +60,7 @@ Sprache hinzufügen = einen weiteren Eintrag im `translations`-Objekt anlegen.
 
 ## Lizenz
 
-Code und Texte: [MIT](LICENSE) © 2026 Daniel Enki.
+Code und Texte: [MIT](LICENSE) © 2026 Daniel Buttadauro.
 
 Ausgenommen, weil nicht von mir:
 
