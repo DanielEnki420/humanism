@@ -161,7 +161,8 @@
   --sky-blue: oklch(0.72 0.06 230);
 
   /* Warmes Gold – sparsamer Akzent (Ornamente, Linien, Ziffern), Brücke zum Deco-Logo */
-  --gold: oklch(0.62 0.1 72);
+  /* L 0.62 → 0.54: Kontrast auf Papier 3.45:1 → 4.8:1 (WCAG AA für kleine Schrift). */
+  --gold: oklch(0.54 0.1 72);
 }
 
 .dark {
