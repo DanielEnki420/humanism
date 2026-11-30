@@ -509,7 +509,7 @@ export const it: Translation = {
     {
       text: "«L'umanesimo è etico. Afferma il valore, la dignità e l'autonomia dell'individuo e il diritto di ogni essere umano alla massima libertà possibile compatibile con i diritti degli altri.»",
       author: "Dichiarazione di Amsterdam",
-      source: "art. 1 (2002), traduzione nostra",
+      source: "primo principio (2002), traduzione nostra",
     },
     {
       text: "«La scienza è un modo di pensare molto più che un insieme di conoscenze.»",
@@ -554,7 +554,7 @@ export const it: Translation = {
       },
       {
         author: "A. C. Grayling",
-        title: "The Good Book. A Secular Bible",
+        title: "The Good Book",
         year: "2011",
         note: "Una raccolta laica di saggezza tratta da filosofia e letteratura anziché dalla rivelazione.",
       },

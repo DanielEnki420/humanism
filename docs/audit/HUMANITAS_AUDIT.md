@@ -28,7 +28,7 @@ Grundsatz dieses Berichts: Es steht nur drin, was tatsächlich geprüft wurde. W
 | Server-HTML für `?lang=en/it` | immer **deutsch** | in der angefragten Sprache |
 | Inhaltliche Fehler | 12 Stellen (Abschnitt 4) | in DE, EN und IT korrigiert |
 | Datenschutzerklärung | Hoster falsch (Vercel), Lovable-Telemetrie nicht erwähnt | Cloudflare, Lovable-Telemetrie beschrieben – **juristisch noch von Daniel zu prüfen** |
-| Quellen | ohne Register, Link-Zuordnung über Array-Position | Register mit 25 Einträgen, IDs und Prüfstatus |
+| Quellen | ohne Register, Link-Zuordnung über Array-Position | Register mit 26 Einträgen, IDs und Prüfstatus |
 | Toter Link | Humanist Manifesto III (404) | ersetzt |
 | Schriftlizenzen | OFL-Text fehlte | `public/fonts/OFL.txt` |
 
@@ -45,7 +45,7 @@ Das Erscheinungsbild ist unverändert, mit zwei bewussten Ausnahmen: Das Gold im
 | 5 | Singer, Popper, Peer-Review, Atheismus, Glaube | Alle fünf bestätigt und korrigiert, dazu sechs weitere Stellen (Abschnitt 4). |
 | 6 | Pew gegen Originaldaten, eindeutige IDs | Anteile richtig, zwei Deltas falsch; jetzt per Länder-ID (Abschnitt 3.1). |
 | 7 | Statistik ohne JavaScript | Bestätigt (0 %), behoben. |
-| 8 | Quellenregister | `src/content/sources.ts`, 25 Einträge (Abschnitt 6). |
+| 8 | Quellenregister | `src/content/sources.ts`, 26 Einträge (Abschnitt 6). |
 | 9 | index.tsx und i18n.ts modularisieren | Erledigt; nachweislich ohne sichtbare Änderung (Abschnitt 5.3). |
 | 10 | Zitate, Daten, Drittmaterial, Lizenzen | Teilweise: Lizenzen geprüft, OFL ergänzt; Zitate nicht erneut am Original gelesen (Abschnitt 6). |
 
@@ -171,7 +171,7 @@ Der Rest betraf Build- und Dev-Werkzeuge: shell-quote (kritisch, über launch-ed
 | Einwand „Humanismus ist auch Glaube“ | religiöser Glaube „meint meist eine Gewissheit, die nicht von Belegen abhängt“ | Verallgemeinerung | „wird oft so verstanden; viele Theologinnen und Theologen beschreiben ihn als mit Vernunft vereinbares Vertrauen“ |
 | Zeittafel, Sloterdijk 1999 | „öffentliche Debatte mit Jürgen Habermas“ | Habermas debattierte nicht direkt mit; Sloterdijk griff ihn in einem offenen Brief an | so formuliert |
 | Zeittafel, Charvaka | „~600 v. Chr.“ ohne Einschränkung | Datierung unsicher, Überlieferung fast nur über Gegner | Hinweis ergänzt |
-| Weiterlesen, Grayling | „Das gute Buch“ | für den deutschen Titel kein Beleg gefunden | Originaltitel *The Good Book. A Secular Bible* in allen Sprachen |
+| Weiterlesen, Grayling | „Das gute Buch“ | für den deutschen Titel kein Beleg gefunden | Originaltitel *The Good Book* in allen Sprachen (ohne Untertitel, siehe Abschnitt 6) |
 | Daten, Erläuterung | „Konfessionswechsel“; Europa ohne Zahl | ungenau | siehe 3.1 |
 | Dokumente, Amsterdam-Deklaration | „1952 · rev. 2022“ | Fassung 2002 fehlte (aus ihr stammt das Zitat) | „1952 · 2002 · 2022“ |
 | Datenschutz, Stand | „Juni 2026“ | Text geändert | „November 2026“ |
@@ -242,23 +242,25 @@ Alle Zahlen stammen aus Läufen vom 30.11.2026 auf dem letzten Commit des Branch
 
 ## 6. Quellenregister und Lizenzen
 
-`src/content/sources.ts` enthält 25 Quellen, jeweils mit ID, Autor, Titel, Jahr, URL, Typ, Status, Prüfdatum und Notiz. Dokument- und Quellenlinks der Seite werden daraus erzeugt, ein Test sichert die Zuordnung.
+`src/content/sources.ts` enthält 26 Quellen, jeweils mit ID, Autor, Titel, Jahr, URL, Typ, Status, Prüfdatum und Notiz. Dokument- und Quellenlinks der Seite werden daraus erzeugt, ein Test sichert die Zuordnung.
 
 | Status | Anzahl | Bedeutung |
 |---|---|---|
-| verified | 1 | Pew-Daten, am Original-PDF geprüft |
-| partially-verified | 22 | Link erreichbar oder Eckdaten geprüft, Wortlaut/Inhalt nicht am Original |
-| unverified | 2 | Schmidt-Salomon 2009, Russell 1927 (Titel/Jahr nicht katalogisiert geprüft) |
+| verified | 2 | Pew-Daten (Original-PDF) und Wortlaut des Amsterdam-Zitats (Fassung 2002 auf der Seite der Humanists International) |
+| partially-verified | 24 | Link erreichbar, Titel/Jahr im Katalog bestätigt oder Zitat nur über Sekundärquellen belegt; Inhalt nicht am Original gelesen |
+| unverified | 0 | – |
 
 **Link-Prüfung (30.11.2026, HTTP-Status):**
 - Humanist Manifesto III: **404**. Ersetzt durch `americanhumanist.org/humanism/humanist-manifesto-iii/`; die Titelseite stimmt. Manifest I und II auf denselben neuen Pfad umgestellt.
 - giordano-bruno-stiftung.de ohne `www`: keine Antwort; mit `www`: 200.
 - un.org: 403 für automatisierte Abrufe (Bot-Schutz), nicht im Browser nachgeprüft.
 
-**Zitate:**
-- Betroffen sind Amsterdam-Deklaration Art. 1 (2002), Sagan (*Broca's Brain*, 1979) und Russell (*The Triumph of Stupidity*, 1933).
-- Sie wurden in einer früheren Arbeitssitzung geprüft, ohne gespeicherten Beleg, und in diesem Audit nicht erneut am Original gelesen.
-- Status: „partially-verified“.
+**Zitate (am 30.11.2026 nachgeprüft):**
+- **Amsterdam-Deklaration 2002:** Der englische Wortlaut steht auf `humanists.international/policy/amsterdam-declaration-2002` wortgleich als erster Grundsatz. Die Fassung von 2002 nummeriert ihre Grundsätze nicht; die Angabe „Art. 1“ war ungenau und heißt jetzt „erster Grundsatz“ (DE/EN/IT). Status: **verified**.
+- **Russell, *The Triumph of Stupidity* (1933):** Der Satz steht wortgleich auf russell-j.com (Transkription, Quelle *Mortals and Others*, Bd. 2, S. 28). Das ist eine Sekundärquelle; das Buch selbst wurde nicht gelesen. Status: partially-verified.
+- **Sagan, *Broca's Brain*:** Zitatsammlungen führen den Satz auf dieses Buch (S. 15) zurück, Wortlaut und Seite weichen je nach Quelle ab. Am Buch nicht bestätigt, deshalb bleibt es „partially-verified“. Die Fundstelle auf der Seite bleibt, ist aber nicht abgesichert.
+- **Literaturliste:** Titel und Jahr von Sagan, Pinker, Russell, Nussbaum, Schmidt-Salomon, Singer und Popper sind im Katalog Open Library bestätigt, ebenso Grayling 2011 (dort als *A Humanist Bible*).
+- **Grayling:** Die Seite nennt jetzt nur „The Good Book“, weil der britische Untertitel *A Secular Bible* im Katalog nicht auftauchte und der deutsche Titel „Das gute Buch“ nicht belegt war.
 
 **Lizenzen:**
 - **Schriften** (Fraunces, Inter, Source Serif 4): SIL OFL 1.1.
@@ -283,7 +285,7 @@ Alle Zahlen stammen aus Läufen vom 30.11.2026 auf dem letzten Commit des Branch
 | 5 | E2E testet die Node-Laufzeit, nicht Cloudflare Workers | niedrig–mittel | Nach dem Merge Live-Seite kurz durchklicken; optional `wrangler dev` in CI |
 | 6 | Lovable baut evtl. mit eigener Auflösung der Abhängigkeiten; KI-Bearbeitungen in Lovable könnten `package.json` (Overrides) ändern | mittel | Nach dem Deploy die Version im Live-Build prüfen; Overrides nicht entfernen |
 | 7 | Actions `checkout@v4`/`setup-node@v4` nutzen das veraltete Node 20 | niedrig | Auf die nächste Major-Version heben, möglichst per Commit-SHA |
-| 8 | Zitate und Literaturangaben nur teilweise geprüft | niedrig | Bei Gelegenheit Wortlaut am Original nachlesen und Status auf „verified“ setzen |
+| 8 | Sagan- und Russell-Zitat nur über Sekundärquellen, Literaturinhalte nicht gelesen | niedrig | Bei Gelegenheit am Buch nachlesen und Status auf „verified“ setzen |
 | 9 | Kontaktformular: Schutz vor Massenversand nur per Honeypot und Web3Forms | niedrig | Bei Spam Cloudflare Turnstile oder hCaptcha ergänzen |
 | 10 | axe prüft nur den Ausgangszustand | niedrig | Bei Bedarf Tests für Quiz- und Formularzustände ergänzen |
 | 11 | Abhängigkeiten veralten wieder | laufend | CI-Audit-Job fängt neue hohe Befunde; Dependabot o. ä. erwägen |

@@ -516,7 +516,7 @@ export const de: Translation = {
     {
       text: "„Humanismus ist ethisch. Er bekräftigt den Wert, die Würde und die Autonomie des Einzelnen und das Recht jedes Menschen auf die größtmögliche Freiheit, die mit den Rechten anderer vereinbar ist.“",
       author: "Amsterdam-Deklaration",
-      source: "Art. 1 (2002), eigene Übersetzung",
+      source: "Erster Grundsatz (2002), eigene Übersetzung",
     },
     {
       text: "„Wissenschaft ist viel mehr eine Art zu denken als ein Wissensbestand.“",
@@ -561,7 +561,7 @@ export const de: Translation = {
       },
       {
         author: "A. C. Grayling",
-        title: "The Good Book. A Secular Bible",
+        title: "The Good Book",
         year: "2011",
         note: "Eine säkulare Sammlung von Lebensweisheit aus Philosophie und Literatur statt Offenbarung.",
       },
