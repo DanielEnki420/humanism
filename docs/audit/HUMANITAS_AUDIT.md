@@ -240,6 +240,23 @@ Alle Zahlen stammen aus Läufen vom 30.11.2026 auf dem letzten Commit des Branch
 - Actions sind per Major-Tag eingebunden, nicht per Commit-SHA (Empfehlung: auf SHAs umstellen).
 - Erster Lauf am 30.11.2026 grün: Audit-Job 9 s, Prüf-Job 1 min 9 s (https://github.com/DanielEnki420/humanism/actions/runs/46383615363). Hinweis von GitHub: `actions/checkout@v4` und `actions/setup-node@v4` laufen noch auf Node 20 (veraltet).
 
+### 5.5 Prüfung der Live-Seite nach dem Merge (30.11.2026)
+
+PR #6 wurde um 15:16 Uhr (MEZ) gemergt (`6f01397`). Die Live-Seite zeigte den neuen Stand erst nach rund 20 Minuten; bis dahin lieferte sie den alten Stand `25e27a2`. Die Ursache der Verzögerung ist nicht geklärt (Lovable zeigte keinen Fehler).
+
+| Prüfung | Ergebnis |
+|---|---|
+| Stand | `data-commit-sha` im Live-HTML = `6f01397`; neue Texte, Screenreader-Tabelle und `/fonts/OFL.txt` (HTTP 200) vorhanden |
+| Browsertests gegen https://humanism.lovable.app | **26 bestanden**, 1 übersprungen (dieselbe Suite wie in 5.2; Web3Forms gemockt, keine echte Nachricht gesendet, Umami und `/__l5e/` blockiert) |
+| axe (critical/serious) | 0 Befunde in DE/EN/IT × hell/dunkel |
+| Konsole, Hydration | in allen drei Sprachen keine Fehler und keine Hydration-Warnung |
+| Diagramm | China +2, Niederlande +9 (Chromium und Browser-Pane) |
+| `/_serverFn/…` | allgemeine Fehlerseite (HTTP 500), Eingabe wird nicht zurückgegeben |
+| Header | HSTS, `nosniff`, Referrer-Policy vorhanden; weiterhin keine CSP und kein Clickjacking-Schutz |
+| Tracking | Umami und Lovable-Skript weiterhin eingebunden, Datenschutztext nennt beide |
+
+**Nicht prüfbar von außen:** welche Abhängigkeitsversionen Lovable tatsächlich gebaut hat. Dass die Seite fehlerfrei läuft, spricht dafür, ist aber kein Nachweis.
+
 ## 6. Quellenregister und Lizenzen
 
 `src/content/sources.ts` enthält 26 Quellen, jeweils mit ID, Autor, Titel, Jahr, URL, Typ, Status, Prüfdatum und Notiz. Dokument- und Quellenlinks der Seite werden daraus erzeugt, ein Test sichert die Zuordnung.
@@ -282,7 +299,7 @@ Alle Zahlen stammen aus Läufen vom 30.11.2026 auf dem letzten Commit des Branch
 | 2 | Datenschutztexte (Lovable, Web3Forms, Rechtsgrundlagen) sind Entwürfe | mittel | Prüfung durch Daniel oder fachkundige Person vor dem Merge |
 | 3 | Sitz und Drittlandtransfer von Web3Forms ungeklärt | mittel | Datenschutzseite von Web3Forms im Browser lesen und Text ergänzen |
 | 4 | Keine CSP und kein Clickjacking-Schutz live | mittel | Bei Lovable anfragen bzw. eigene Domain mit eigenen Headern |
-| 5 | E2E testet die Node-Laufzeit, nicht Cloudflare Workers | niedrig–mittel | Nach dem Merge Live-Seite kurz durchklicken; optional `wrangler dev` in CI |
+| 5 | E2E in CI testet die Node-Laufzeit, nicht Cloudflare Workers | niedrig | Am 30.11.2026 einmal gegen die Live-Seite gelaufen (Abschnitt 5.5); optional `wrangler dev` in CI |
 | 6 | Lovable baut evtl. mit eigener Auflösung der Abhängigkeiten; KI-Bearbeitungen in Lovable könnten `package.json` (Overrides) ändern | mittel | Nach dem Deploy die Version im Live-Build prüfen; Overrides nicht entfernen |
 | 7 | Actions `checkout@v4`/`setup-node@v4` nutzen das veraltete Node 20 | niedrig | Auf die nächste Major-Version heben, möglichst per Commit-SHA |
 | 8 | Sagan- und Russell-Zitat nur über Sekundärquellen, Literaturinhalte nicht gelesen | niedrig | Bei Gelegenheit am Buch nachlesen und Status auf „verified“ setzen |
