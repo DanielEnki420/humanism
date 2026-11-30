@@ -1,31 +1,47 @@
 import { useEffect, useRef, useState } from "react";
-import { DATA_BY_YEAR, DATA_YEARS } from "@/content/pew";
+import {
+  DATA_YEARS,
+  PEW_REGION_IDS,
+  PEW_UNAFFILIATED,
+  deltaPoints,
+  valuesFor,
+  type DataYear,
+  type PewRegionId,
+} from "@/content/pew";
 
+/**
+ * Balkendiagramm der religiös Ungebundenen. Die Werte stehen schon im Server-HTML,
+ * damit die Zahlen auch ohne JavaScript stimmen; nur der Jahreswechsel wird animiert.
+ * Für Screenreader gibt es dieselben Zahlen als Tabelle.
+ */
 export function DataChart({
   regions,
   caption,
   source,
   chooseYear,
   changeLabel,
+  regionLabel,
   unit,
 }: {
-  regions: string[];
+  regions: Record<PewRegionId, string>;
   caption: string;
   source: string;
   chooseYear: string;
   changeLabel: string;
+  regionLabel: string;
   unit: string;
 }) {
-  const ref = useRef<HTMLElement | null>(null);
   const rafRef = useRef(0);
-  const displayRef = useRef<number[]>(regions.map(() => 0));
-  const [display, setDisplay] = useState<number[]>(() => regions.map(() => 0));
-  const [year, setYear] = useState<2010 | 2020>(2020);
+  const [year, setYear] = useState<DataYear>(2020);
+  const [display, setDisplay] = useState<number[]>(() => valuesFor(2020));
+  const displayRef = useRef<number[]>(display);
 
   const setBoth = (vals: number[]) => {
     displayRef.current = vals;
     setDisplay(vals);
   };
+
+  useEffect(() => () => window.cancelAnimationFrame(rafRef.current), []);
 
   // Tweent die Balken/Zahlen von `from` zu `target` (Reduced-Motion → sofort).
   const tween = (from: number[], target: number[]) => {
@@ -45,37 +61,14 @@ export function DataChart({
     rafRef.current = window.requestAnimationFrame(step);
   };
 
-  // Beim Sichtbarwerden von 0 auf die Werte des aktiven Jahres hochzählen.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0].isIntersecting) return;
-        obs.disconnect();
-        tween(
-          regions.map(() => 0),
-          DATA_BY_YEAR[year],
-        );
-      },
-      { threshold: 0.3 },
-    );
-    obs.observe(el);
-    return () => {
-      obs.disconnect();
-      window.cancelAnimationFrame(rafRef.current);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const selectYear = (y: 2010 | 2020) => {
+  const selectYear = (y: DataYear) => {
     if (y === year) return;
     setYear(y);
-    tween(displayRef.current, DATA_BY_YEAR[y]);
+    tween(displayRef.current, valuesFor(y));
   };
 
   return (
-    <figure ref={ref} className="border-y border-border py-6">
+    <figure className="border-y border-border py-6">
       <figcaption className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <span className="font-text text-base text-foreground">{caption}</span>
         <div role="group" aria-label={chooseYear} className="flex items-center gap-3">
@@ -97,34 +90,65 @@ export function DataChart({
         </div>
       </figcaption>
 
-      <p className="mb-3 text-right text-[11px] tabular-nums text-muted-foreground">
-        Δ {changeLabel}
-      </p>
+      <div aria-hidden="true">
+        <p className="mb-3 text-right text-[11px] tabular-nums text-muted-foreground">
+          Δ {changeLabel}
+        </p>
 
-      <div className="space-y-4">
-        {regions.map((region, i) => {
-          const v = display[i] ?? 0;
-          const delta = DATA_BY_YEAR[2020][i] - DATA_BY_YEAR[2010][i];
-          return (
-            <div
-              key={region}
-              className="grid grid-cols-[6rem_1fr_2.2rem_2.4rem] items-center gap-2 sm:grid-cols-[8rem_1fr_2.6rem_2.8rem] sm:gap-3"
-            >
-              <span className="truncate text-sm text-muted-foreground">{region}</span>
-              <div className="h-2 bg-secondary">
-                <div className="h-full bg-primary" style={{ width: `${v}%` }} />
+        <div className="space-y-4">
+          {PEW_REGION_IDS.map((id, i) => {
+            const v = display[i] ?? 0;
+            return (
+              <div
+                key={id}
+                data-region={id}
+                className="grid grid-cols-[6rem_1fr_2.2rem_2.4rem] items-center gap-2 sm:grid-cols-[8rem_1fr_2.6rem_2.8rem] sm:gap-3"
+              >
+                <span className="truncate text-sm text-muted-foreground">{regions[id]}</span>
+                <div className="h-2 bg-secondary">
+                  <div className="h-full bg-primary" style={{ width: `${v}%` }} />
+                </div>
+                <span className="text-right font-serif text-sm tabular-nums text-foreground">
+                  {Math.round(v)}
+                  {unit}
+                </span>
+                <span className="text-right text-xs tabular-nums text-muted-foreground">
+                  +{deltaPoints(id)}
+                </span>
               </div>
-              <span className="text-right font-serif text-sm tabular-nums text-foreground">
-                {Math.round(v)}
-                {unit}
-              </span>
-              <span className="text-right text-xs tabular-nums text-muted-foreground">
-                +{delta}
-              </span>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
+
+      <table className="sr-only">
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{regionLabel}</th>
+            {DATA_YEARS.map((y) => (
+              <th key={y} scope="col">
+                {y}
+              </th>
+            ))}
+            <th scope="col">Δ {changeLabel}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PEW_REGION_IDS.map((id) => (
+            <tr key={id}>
+              <th scope="row">{regions[id]}</th>
+              {DATA_YEARS.map((y) => (
+                <td key={y}>
+                  {Math.round(PEW_UNAFFILIATED[id][y])}
+                  {unit}
+                </td>
+              ))}
+              <td>+{deltaPoints(id)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
       <p className="mt-6 text-xs leading-relaxed text-muted-foreground">{source}</p>
     </figure>

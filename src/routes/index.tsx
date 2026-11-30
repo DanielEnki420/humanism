@@ -8,7 +8,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { DataChart } from "@/components/site/DataChart";
 import { FallacyQuiz } from "@/components/site/FallacyQuiz";
 import { ContactForm } from "@/components/site/ContactForm";
-import { DOCUMENT_LINKS, SOURCE_LINKS } from "@/content/links";
+import { DOCUMENT_LINKS, ETHICS_SOURCE_LINK, SOURCE_LINKS } from "@/content/links";
 import { LOCALIZED_META, SITE_URL, isLang } from "@/content/site";
 
 export const Route = createFileRoute("/")({
@@ -79,7 +79,10 @@ function setMetaTag(name: string, content: string) {
 }
 
 function Index() {
-  const [lang, setLang] = useState<Lang>("de");
+  // Startsprache kommt aus ?lang (Loader), damit schon das Server-HTML in der richtigen
+  // Sprache ausgeliefert wird und Suchmaschinen/No-JS-Leser die Übersetzung sehen.
+  const { lang: routeLang } = Route.useLoaderData();
+  const [lang, setLang] = useState<Lang>(routeLang);
   const [dark, setDark] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -131,14 +134,14 @@ function Index() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  // Sprache aus ?lang oder localStorage übernehmen (vermeidet Hydration-Mismatch).
+  // Ohne ?lang die zuletzt gewählte Sprache aus localStorage übernehmen (erst nach der
+  // Hydration, damit Server- und Client-HTML übereinstimmen).
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("lang") as Lang | null;
-    const saved = localStorage.getItem("lang") as Lang | null;
-    const initial =
-      q && LANGUAGES.includes(q) ? q : saved && LANGUAGES.includes(saved) ? saved : "de";
-    if (initial !== "de") setLang(initial);
+    const q = new URLSearchParams(window.location.search).get("lang");
+    const saved = localStorage.getItem("lang");
+    if (!q && isLang(saved) && saved !== routeLang) setLang(saved);
     setDark(document.documentElement.classList.contains("dark"));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Bei Sprachwechsel im Client <html lang>, Titel, Description & URL synchron halten.
@@ -334,7 +337,7 @@ function Index() {
           <SourceNote
             label={t.ui.sourceLabel}
             text={t.ethics.source}
-            linkUrl={SOURCE_LINKS[2].url}
+            linkUrl={ETHICS_SOURCE_LINK.url}
             linkLabel={t.ui.sourceLinkLabel}
           />
         </Chapter>
@@ -468,6 +471,7 @@ function Index() {
               source={t.data.chartSource}
               chooseYear={t.data.chooseYear}
               changeLabel={t.data.changeLabel}
+              regionLabel={t.data.regionLabel}
               unit={t.data.unit}
             />
           </div>

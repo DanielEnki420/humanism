@@ -116,7 +116,7 @@ export const en: Translation = {
       },
       {
         title: "Falsifiability",
-        text: "Only what can be refuted is scientific (Karl Popper). What excludes nothing explains nothing.",
+        text: "For Karl Popper, a theory is empirical science only if observations could refute it; he called this a criterion of demarcation. What excludes nothing explains nothing.",
       },
       {
         title: "Correlation ≠ causation",
@@ -124,14 +124,15 @@ export const en: Translation = {
       },
       {
         title: "Peer review",
-        text: "Independent experts check method and results before anything counts as established.",
+        text: "Independent experts check method and results before publication. This catches many errors but not all; a finding becomes robust only when others can replicate it.",
       },
       {
         title: "Provisional consensus",
         text: "Knowledge holds until better evidence corrects it. Error is part of progress, not its opposite.",
       },
     ],
-    source: "After Karl Popper, “The Logic of Scientific Discovery” (1934).",
+    source:
+      "Falsifiability after Karl Popper, “Logik der Forschung” (Vienna: Springer, published late 1934, imprint 1935; English: “The Logic of Scientific Discovery”, 1959). The other points are general standards of scientific method.",
   },
   ethics: {
     label: "Ethics",
@@ -142,7 +143,7 @@ export const en: Translation = {
         title: "Empathy & evolution",
         text: "Cooperation and compassion are deeply rooted in social beings – morality has a natural origin.",
         example:
-          "Animal rights: Peter Singer argues that sentient animals have the same right to freedom from suffering as humans – a case built entirely on empathy and consequences, not religion.",
+          "Animal ethics: Peter Singer argues that a sentient animal's interest in not suffering counts just as much as a human's interest of equal strength (the principle of equal consideration of interests). He grounds this in impartial weighing of consequences, not in religion.",
       },
       {
         title: "Social contract",
@@ -170,7 +171,7 @@ export const en: Translation = {
     items: [
       {
         title: "Atheism",
-        text: "is merely the denial of belief in a god and supplies no criterion for right action. Humanism must give that criterion explicitly – and does.",
+        text: "means only the absence of belief in gods, or their denial, and supplies no criterion for right action by itself. Humanism must give that criterion explicitly – and does.",
       },
       {
         title: "Secularism",
@@ -218,7 +219,7 @@ export const en: Translation = {
       {
         year: "~600 BCE",
         title: "Charvaka (India)",
-        text: "An early materialist school: only direct perception counts as a valid source of knowledge, not inference or testimony.",
+        text: "An early materialist school: only direct perception counts as a valid source of knowledge, not inference or testimony. The dating is uncertain; the teaching survives almost only in quotations by its opponents.",
       },
       {
         year: "~500 BCE",
@@ -296,7 +297,7 @@ export const en: Translation = {
       {
         year: "1999",
         title: "Sloterdijk – the “Human Zoo” controversy",
-        text: "“Rules for the Human Zoo”, written explicitly as a reply to Heidegger's Letter, sparks a public debate with Jürgen Habermas over genetic engineering and the limits of humanism.",
+        text: "“Rules for the Human Zoo”, written explicitly as a reply to Heidegger's Letter, sparks a fierce newspaper debate over genetic engineering and the limits of humanism, in which Sloterdijk attacked Jürgen Habermas in an open letter.",
       },
       {
         year: "2002",
@@ -330,11 +331,19 @@ export const en: Translation = {
     chooseYear: "Choose year",
     changeLabel: "since 2010",
     worldNote:
-      "Worldwide, around 1.9 billion people (~24%) are religiously unaffiliated – the third-largest group after Christians and Muslims. Between 2010 and 2020 the share grew mainly through religious switching in North America (+13 pts) and Europe.",
+      "Worldwide, around 1.9 billion people (~24%) are religiously unaffiliated – the third-largest group after Christians and Muslims. Between 2010 and 2020 the share grew mainly because people left their religion, most of them raised Christian; most clearly in North America (+13 pts) and Europe (+7 pts).",
     chartSource:
-      "Source: Pew Research Center, “How the Global Religious Landscape Changed, 2010–2020” (June 2025). The figure for China uses a new methodology (CGSS 2018) and is therefore higher than in Pew reports before 2025.",
+      "Source: Pew Research Center, “How the Global Religious Landscape Changed From 2010 to 2020” (June 2025), Appendix B. Shares rounded; change computed from the unrounded values. China: self-identification with a religion (zongjiao) in the CGSS 2010 and 2018 surveys; people who practise religion but do not identify with one count as unaffiliated. This is why the figure is higher than in Pew reports before 2025.",
     unit: "%",
-    regions: ["China", "Czechia", "Netherlands", "Germany", "USA", "World"],
+    regionLabel: "Country/region",
+    regions: {
+      CN: "China",
+      CZ: "Czechia",
+      NL: "Netherlands",
+      DE: "Germany",
+      US: "USA",
+      WORLD: "World",
+    },
   },
   objections: {
     heading: "Objections and replies",
@@ -351,7 +360,7 @@ export const en: Translation = {
       {
         claim: "Humanism is just another faith.",
         answer:
-          "The word “believe” has two meanings. Someone who says “I believe it will rain tomorrow” means a guess that follows the evidence and can change. Religious faith usually means a certainty that does not depend on evidence. Humanist convictions are of the first kind: they are meant to change when the reasons change. The objection is right that humanists, too, make basic commitments that cannot be proven, for instance that every person has the same dignity. The difference is that they give reasons for them rather than appeal to revelation.",
+          "The word “believe” has two meanings. Someone who says “I believe it will rain tomorrow” means a guess that follows the evidence and can change. Religious faith is often understood as a certainty that does not depend on evidence, though many theologians describe it as trust that is compatible with reason. Humanist convictions are of the first kind: they are meant to change when the reasons change. The objection is right that humanists, too, make basic commitments that cannot be proven, for instance that every person has the same dignity. The difference is that they give reasons for them rather than appeal to revelation.",
       },
       {
         claim: "Science cannot ground values.",
@@ -543,7 +552,7 @@ export const en: Translation = {
       },
       {
         author: "A. C. Grayling",
-        title: "The Good Book",
+        title: "The Good Book. A Secular Bible",
         year: "2011",
         note: "A secular gathering of life wisdom from philosophy and literature rather than revelation.",
       },
@@ -615,7 +624,7 @@ export const en: Translation = {
     },
     privacy: {
       heading: "Privacy Policy",
-      updated: "Last updated: June 2026",
+      updated: "Last updated: November 2026",
       blocks: [
         {
           title: "Controller",
@@ -623,7 +632,11 @@ export const en: Translation = {
         },
         {
           title: "Hosting",
-          body: "This website is hosted by Lovable (lovable.dev, running on Vercel infrastructure). On access, the provider processes technically necessary access data (e.g. IP address, timestamp) in server log files under Art. 6(1)(f) GDPR.",
+          body: "This website is hosted by Lovable (lovable.dev) and delivered through the Cloudflare network. On access, the provider processes technically necessary access data (e.g. IP address, timestamp) in server log files under Art. 6(1)(f) GDPR.",
+        },
+        {
+          title: "Usage and error data (Lovable)",
+          body: "Lovable adds its own script when serving the site (path /__l5e/). It reports to Lovable which page was opened, which page you came from (referrer), clicked elements (type and position, no content), load times and technical errors. Form input is masked; the script sets no cookies. The legal basis is Art. 6(1)(f) GDPR (stable operation and error fixing).",
         },
         {
           title: "Fonts",
@@ -639,7 +652,7 @@ export const en: Translation = {
         },
         {
           title: "Contact form",
-          body: "If you use the contact form, the data you enter (name, email, message) is processed to handle your request (Art. 6(1)(a) and (b) GDPR). Submission is handled by the provider Web3Forms; the data is not used for advertising.",
+          body: "If you use the contact form, the data you enter (name, email, message) is processed to handle your request (Art. 6(1)(a) and (b) GDPR). Submission is handled by the provider Web3Forms (web3forms.com), which forwards the message to us by email as a processor; the data is not used for advertising. For storage location and retention, see the Web3Forms privacy policy.",
         },
         {
           title: "Your rights",

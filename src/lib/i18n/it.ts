@@ -118,7 +118,7 @@ export const it: Translation = {
       },
       {
         title: "Falsificabilità",
-        text: "È scientifico solo ciò che è confutabile (Karl Popper). Ciò che non esclude nulla non spiega nulla.",
+        text: "Per Karl Popper una teoria è scienza empirica solo se delle osservazioni potrebbero confutarla; lo chiamò criterio di demarcazione. Ciò che non esclude nulla non spiega nulla.",
       },
       {
         title: "Correlazione ≠ causalità",
@@ -126,14 +126,15 @@ export const it: Translation = {
       },
       {
         title: "Revisione paritaria",
-        text: "Esperti indipendenti verificano metodo e risultati prima che qualcosa sia considerato acquisito.",
+        text: "Esperti indipendenti verificano metodo e risultati prima della pubblicazione. Questo intercetta molti errori, ma non tutti; un risultato diventa solido solo quando altri riescono a replicarlo.",
       },
       {
         title: "Consenso provvisorio",
         text: "La conoscenza vale finché prove migliori non la correggono. L'errore fa parte del progresso, non il suo opposto.",
       },
     ],
-    source: "Da Karl Popper, «Logica della scoperta scientifica» (1934).",
+    source:
+      "Falsificabilità secondo Karl Popper, «Logik der Forschung» (Vienna: Springer, uscito a fine 1934, data di stampa 1935; trad. it. «Logica della scoperta scientifica», 1970). Gli altri punti sono standard generali del metodo scientifico.",
   },
   ethics: {
     label: "Etica",
@@ -144,7 +145,7 @@ export const it: Translation = {
         title: "Empatia ed evoluzione",
         text: "Cooperazione e compassione sono profondamente radicate negli esseri sociali – la morale ha un'origine naturale.",
         example:
-          "Diritti degli animali: Peter Singer sostiene che gli animali senzienti abbiano lo stesso diritto all'assenza di sofferenza degli esseri umani – un argomento fondato su empatia e conseguenze, non sulla religione.",
+          "Etica animale: Peter Singer sostiene che l'interesse di un animale senziente a non soffrire conti quanto un interesse di pari intensità di un essere umano (principio di uguale considerazione degli interessi). Lo fonda su una valutazione imparziale delle conseguenze, non sulla religione.",
       },
       {
         title: "Contratto sociale",
@@ -172,7 +173,7 @@ export const it: Translation = {
     items: [
       {
         title: "Ateismo",
-        text: "è soltanto la negazione della fede in un dio e non offre alcun criterio per agire rettamente. L'umanesimo deve fondare esplicitamente questo criterio – e lo fa.",
+        text: "indica soltanto l'assenza della fede negli dèi, o la sua negazione, e da solo non offre alcun criterio per agire rettamente. L'umanesimo deve fondare esplicitamente questo criterio – e lo fa.",
       },
       {
         title: "Secolarismo",
@@ -220,7 +221,7 @@ export const it: Translation = {
       {
         year: "~600 a.C.",
         title: "Charvaka (India)",
-        text: "Una prima scuola materialista: solo la percezione diretta vale come fonte di conoscenza, non l'inferenza o la testimonianza.",
+        text: "Una prima scuola materialista: solo la percezione diretta vale come fonte di conoscenza, non l'inferenza o la testimonianza. La datazione è incerta; la dottrina ci è giunta quasi solo attraverso le citazioni dei suoi avversari.",
       },
       {
         year: "~500 a.C.",
@@ -298,7 +299,7 @@ export const it: Translation = {
       {
         year: "1999",
         title: "Sloterdijk – la controversia sul «parco umano»",
-        text: "«Regole per il parco umano», scritto esplicitamente come risposta alla Lettera di Heidegger, scatena un dibattito pubblico con Jürgen Habermas su ingegneria genetica e limiti dell'umanesimo.",
+        text: "«Regole per il parco umano», scritto esplicitamente come risposta alla Lettera di Heidegger, scatena un acceso dibattito sui giornali su ingegneria genetica e limiti dell'umanesimo, nel quale Sloterdijk attaccò Jürgen Habermas con una lettera aperta.",
       },
       {
         year: "2002",
@@ -332,11 +333,19 @@ export const it: Translation = {
     chooseYear: "Scegli l'anno",
     changeLabel: "dal 2010",
     worldNote:
-      "Nel mondo circa 1,9 miliardi di persone (~24%) sono senza affiliazione religiosa – il terzo gruppo dopo cristiani e musulmani. Tra il 2010 e il 2020 la quota è cresciuta soprattutto per i cambi di religione in Nord America (+13 punti) ed Europa.",
+      "Nel mondo circa 1,9 miliardi di persone (~24%) sono senza affiliazione religiosa – il terzo gruppo dopo cristiani e musulmani. Tra il 2010 e il 2020 la quota è cresciuta soprattutto perché molte persone hanno lasciato la propria religione, per lo più cresciute come cristiane; in modo più netto in Nord America (+13 punti) ed Europa (+7 punti).",
     chartSource:
-      "Fonte: Pew Research Center, «How the Global Religious Landscape Changed, 2010–2020» (giugno 2025). Il dato sulla Cina usa una nuova metodologia (CGSS 2018) ed è quindi più alto che nei rapporti Pew precedenti al 2025.",
+      "Fonte: Pew Research Center, «How the Global Religious Landscape Changed From 2010 to 2020» (giugno 2025), Appendice B. Quote arrotondate; variazione calcolata sui valori non arrotondati. Cina: autoidentificazione con una religione (zongjiao) nelle indagini CGSS 2010 e 2018; chi pratica ma non si riconosce in una religione conta come non affiliato. Per questo il dato è più alto che nei rapporti Pew precedenti al 2025.",
     unit: "%",
-    regions: ["Cina", "Cechia", "Paesi Bassi", "Germania", "USA", "Mondo"],
+    regionLabel: "Paese/regione",
+    regions: {
+      CN: "Cina",
+      CZ: "Cechia",
+      NL: "Paesi Bassi",
+      DE: "Germania",
+      US: "USA",
+      WORLD: "Mondo",
+    },
   },
   objections: {
     heading: "Obiezioni e risposte",
@@ -352,7 +361,7 @@ export const it: Translation = {
       {
         claim: "Anche l'umanesimo è solo una fede.",
         answer:
-          "Il verbo «credere» ha due significati. Chi dice «credo che domani pioverà» intende una supposizione che segue gli indizi e può cambiare. La fede religiosa indica di solito una certezza che non dipende dalle prove. Le convinzioni umaniste sono del primo tipo: devono cambiare quando cambiano le ragioni. L'obiezione ha ragione su un punto: anche gli umanisti compiono scelte di fondo che non si possono dimostrare, per esempio che ogni persona ha la stessa dignità. La differenza è che per queste scelte offrono ragioni, non una rivelazione.",
+          "Il verbo «credere» ha due significati. Chi dice «credo che domani pioverà» intende una supposizione che segue gli indizi e può cambiare. La fede religiosa è spesso intesa come una certezza che non dipende dalle prove, anche se molti teologi la descrivono come fiducia compatibile con la ragione. Le convinzioni umaniste sono del primo tipo: devono cambiare quando cambiano le ragioni. L'obiezione ha ragione su un punto: anche gli umanisti compiono scelte di fondo che non si possono dimostrare, per esempio che ogni persona ha la stessa dignità. La differenza è che per queste scelte offrono ragioni, non una rivelazione.",
       },
       {
         claim: "La scienza non può fondare i valori.",
@@ -545,7 +554,7 @@ export const it: Translation = {
       },
       {
         author: "A. C. Grayling",
-        title: "The Good Book",
+        title: "The Good Book. A Secular Bible",
         year: "2011",
         note: "Una raccolta laica di saggezza tratta da filosofia e letteratura anziché dalla rivelazione.",
       },
@@ -617,7 +626,7 @@ export const it: Translation = {
     },
     privacy: {
       heading: "Informativa sulla privacy",
-      updated: "Ultimo aggiornamento: giugno 2026",
+      updated: "Ultimo aggiornamento: novembre 2026",
       blocks: [
         {
           title: "Titolare",
@@ -625,7 +634,11 @@ export const it: Translation = {
         },
         {
           title: "Hosting",
-          body: "Questo sito è ospitato da Lovable (lovable.dev, su infrastruttura Vercel). All'accesso, il provider tratta dati tecnicamente necessari (es. indirizzo IP, orario) in file di log del server ai sensi dell'art. 6 par. 1 lett. f GDPR.",
+          body: "Questo sito è ospitato da Lovable (lovable.dev) e distribuito tramite la rete di Cloudflare. All'accesso, il provider tratta dati tecnicamente necessari (es. indirizzo IP, orario) in file di log del server ai sensi dell'art. 6 par. 1 lett. f GDPR.",
+        },
+        {
+          title: "Dati di utilizzo e di errore (Lovable)",
+          body: "Lovable aggiunge un proprio script quando distribuisce il sito (percorso /__l5e/). Comunica a Lovable quale pagina è stata aperta, da quale pagina provieni (referrer), gli elementi cliccati (tipo e posizione, nessun contenuto), i tempi di caricamento e gli errori tecnici. I dati inseriti nei moduli vengono mascherati; lo script non imposta cookie. La base giuridica è l'art. 6 par. 1 lett. f GDPR (funzionamento stabile e correzione degli errori).",
         },
         {
           title: "Caratteri",
@@ -641,7 +654,7 @@ export const it: Translation = {
         },
         {
           title: "Modulo di contatto",
-          body: "Se usi il modulo di contatto, i dati inseriti (nome, e-mail, messaggio) sono trattati per gestire la tua richiesta (art. 6 par. 1 lett. a e b GDPR). L'invio avviene tramite il fornitore Web3Forms; i dati non sono usati per pubblicità.",
+          body: "Se usi il modulo di contatto, i dati inseriti (nome, e-mail, messaggio) sono trattati per gestire la tua richiesta (art. 6 par. 1 lett. a e b GDPR). L'invio avviene tramite il fornitore Web3Forms (web3forms.com), che inoltra il messaggio via e-mail come responsabile del trattamento; i dati non sono usati per pubblicità. Per luogo e durata della conservazione si veda l'informativa privacy di Web3Forms.",
         },
         {
           title: "I tuoi diritti",

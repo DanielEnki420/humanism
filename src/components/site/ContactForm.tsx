@@ -2,6 +2,12 @@ import { useState, type FormEvent } from "react";
 import type { Translation } from "@/lib/i18n";
 import { CONTACT_ACCESS_KEY } from "@/content/site";
 
+/** Obergrenzen der Eingabefelder (auch für die Tests). */
+export const CONTACT_LIMITS = { name: 100, email: 254, message: 5000 } as const;
+/** Nach dieser Zeit (ms) gilt der Versand als fehlgeschlagen. */
+export const CONTACT_TIMEOUT_MS = 10_000;
+export const CONTACT_ENDPOINT = "https://api.web3forms.com/submit";
+
 export function ContactForm({ c }: { c: Translation["contact"] }) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const configured = !CONTACT_ACCESS_KEY.startsWith("DEIN-");
@@ -15,10 +21,16 @@ export function ContactForm({ c }: { c: Translation["contact"] }) {
     const data = new FormData(form);
     data.append("access_key", CONTACT_ACCESS_KEY);
     setStatus("sending");
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), CONTACT_TIMEOUT_MS);
     try {
-      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
-      const json = await res.json();
-      if (json.success) {
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        body: data,
+        signal: controller.signal,
+      });
+      const json = (await res.json().catch(() => null)) as { success?: boolean } | null;
+      if (res.ok && json?.success) {
         setStatus("success");
         form.reset();
       } else {
@@ -26,6 +38,8 @@ export function ContactForm({ c }: { c: Translation["contact"] }) {
       }
     } catch {
       setStatus("error");
+    } finally {
+      window.clearTimeout(timer);
     }
   };
 
@@ -35,6 +49,8 @@ export function ContactForm({ c }: { c: Translation["contact"] }) {
         type="text"
         name="name"
         required
+        maxLength={CONTACT_LIMITS.name}
+        autoComplete="name"
         aria-label={c.nameLabel}
         placeholder={c.nameLabel}
         className={field}
@@ -43,6 +59,8 @@ export function ContactForm({ c }: { c: Translation["contact"] }) {
         type="email"
         name="email"
         required
+        maxLength={CONTACT_LIMITS.email}
+        autoComplete="email"
         aria-label={c.emailLabel}
         placeholder={c.emailLabel}
         className={field}
@@ -50,6 +68,7 @@ export function ContactForm({ c }: { c: Translation["contact"] }) {
       <textarea
         name="message"
         required
+        maxLength={CONTACT_LIMITS.message}
         rows={5}
         aria-label={c.messageLabel}
         placeholder={c.messageLabel}
@@ -72,7 +91,13 @@ export function ContactForm({ c }: { c: Translation["contact"] }) {
       />
       <input type="hidden" name="from_name" value="Humanitas Kontaktformular" />
       <label className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
-        <input type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 accent-primary" />
+        <input
+          type="checkbox"
+          name="consent"
+          value="yes"
+          required
+          className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+        />
         <span>{c.consent}</span>
       </label>
       <button

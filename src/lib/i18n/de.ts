@@ -120,7 +120,7 @@ export const de: Translation = {
       },
       {
         title: "Falsifizierbarkeit",
-        text: "Nur was widerlegbar ist, ist wissenschaftlich (Karl Popper). Was nichts ausschließt, erklärt nichts.",
+        text: "Nach Karl Popper ist eine Theorie nur dann empirisch-wissenschaftlich, wenn Beobachtungen sie widerlegen könnten; er nannte das ein Abgrenzungskriterium. Was nichts ausschließt, erklärt nichts.",
       },
       {
         title: "Korrelation ≠ Kausalität",
@@ -128,14 +128,15 @@ export const de: Translation = {
       },
       {
         title: "Peer-Review",
-        text: "Unabhängige Fachleute prüfen Methode und Ergebnisse, bevor etwas als gesichert gilt.",
+        text: "Unabhängige Fachleute prüfen Methode und Ergebnisse vor der Veröffentlichung. Das fängt viele Fehler ab, aber nicht alle; belastbar wird ein Befund erst, wenn andere ihn wiederholen können.",
       },
       {
         title: "Vorläufiger Konsens",
         text: "Wissen gilt, bis bessere Belege es korrigieren. Irrtum ist Teil des Fortschritts, nicht sein Gegenteil.",
       },
     ],
-    source: "Nach Karl Popper, „Logik der Forschung“ (1934).",
+    source:
+      "Falsifizierbarkeit nach Karl Popper, „Logik der Forschung“ (Wien: Springer, Ende 1934 erschienen, Impressum 1935). Die übrigen Punkte sind allgemeine Standards wissenschaftlicher Methodik.",
   },
   ethics: {
     label: "Ethik",
@@ -146,7 +147,7 @@ export const de: Translation = {
         title: "Empathie & Evolution",
         text: "Kooperation und Mitgefühl sind tief in sozialen Lebewesen verankert – Moral hat eine natürliche Wurzel.",
         example:
-          "Tierrechte: Peter Singer argumentiert, dass fühlende Tiere dasselbe Recht auf Leidfreiheit haben wie Menschen – ein Argument, das allein auf Empathie und Konsequenz beruht, nicht auf Religion.",
+          "Tierethik: Peter Singer argumentiert, dass das Interesse eines leidensfähigen Tieres, nicht zu leiden, genauso zählt wie ein gleich starkes Interesse eines Menschen (Prinzip der gleichen Berücksichtigung von Interessen). Er begründet das mit unparteiischer Abwägung der Folgen, nicht mit Religion.",
       },
       {
         title: "Gesellschaftsvertrag",
@@ -174,7 +175,7 @@ export const de: Translation = {
     items: [
       {
         title: "Atheismus",
-        text: "ist allein die Verneinung eines Gottesglaubens und liefert kein Kriterium für richtiges Handeln. Humanismus muss dieses Kriterium explizit begründen – und tut es.",
+        text: "bezeichnet nur das Fehlen eines Gottesglaubens oder dessen Verneinung und liefert für sich kein Kriterium für richtiges Handeln. Humanismus muss dieses Kriterium explizit begründen – und tut es.",
       },
       {
         title: "Säkularismus",
@@ -223,7 +224,7 @@ export const de: Translation = {
       {
         year: "~600 v. Chr.",
         title: "Charvaka (Indien)",
-        text: "Eine frühe materialistische Schule: Nur die direkte Wahrnehmung gilt als Erkenntnisquelle, nicht Schlussfolgerung oder Überlieferung.",
+        text: "Eine frühe materialistische Schule: Nur die direkte Wahrnehmung gilt als Erkenntnisquelle, nicht Schlussfolgerung oder Überlieferung. Die Datierung ist unsicher; die Lehre ist fast nur durch Zitate ihrer Gegner überliefert.",
       },
       {
         year: "~500 v. Chr.",
@@ -301,7 +302,7 @@ export const de: Translation = {
       {
         year: "1999",
         title: "Sloterdijk – „Menschenpark“-Kontroverse",
-        text: "„Regeln für den Menschenpark“, ausdrücklich als Antwortschreiben zu Heideggers Brief verfasst, löst eine öffentliche Debatte mit Jürgen Habermas über Gentechnik und die Grenzen des Humanismus aus.",
+        text: "„Regeln für den Menschenpark“, ausdrücklich als Antwortschreiben zu Heideggers Brief verfasst, löst eine heftige Feuilleton-Debatte über Gentechnik und die Grenzen des Humanismus aus; Sloterdijk griff dabei Jürgen Habermas in einem offenen Brief an.",
       },
       {
         year: "2002",
@@ -335,11 +336,19 @@ export const de: Translation = {
     chooseYear: "Jahr wählen",
     changeLabel: "seit 2010",
     worldNote:
-      "Weltweit sind rund 1,9 Mrd. Menschen (~24 %) religiös ungebunden – nach Christen und Muslimen die drittgrößte Gruppe. Zwischen 2010 und 2020 wuchs der Anteil vor allem durch Konfessionswechsel in Nordamerika (+13 Pp.) und Europa.",
+      "Weltweit sind rund 1,9 Mrd. Menschen (~24 %) religiös ungebunden – nach Christen und Muslimen die drittgrößte Gruppe. Zwischen 2010 und 2020 wuchs der Anteil vor allem, weil Menschen ihre Religion verließen, meist christlich Erzogene; besonders deutlich in Nordamerika (+13 Pp.) und Europa (+7 Pp.).",
     chartSource:
-      "Quelle: Pew Research Center, „How the Global Religious Landscape Changed, 2010–2020“ (Juni 2025). Der China-Wert beruht auf einer neuen Methodik (CGSS 2018) und liegt daher höher als in Pew-Berichten vor 2025.",
+      "Quelle: Pew Research Center, „How the Global Religious Landscape Changed From 2010 to 2020“ (Juni 2025), Anhang B. Anteile gerundet, Veränderung aus den ungerundeten Werten. China: Selbstzuordnung zu einer Religion (zongjiao) nach den Umfragen CGSS 2010 und 2018; wer religiös praktiziert, sich aber keiner Religion zurechnet, zählt als ungebunden. Deshalb liegt der Wert höher als in Pew-Berichten vor 2025.",
     unit: "%",
-    regions: ["China", "Tschechien", "Niederlande", "Deutschland", "USA", "Welt"],
+    regionLabel: "Land/Region",
+    regions: {
+      CN: "China",
+      CZ: "Tschechien",
+      NL: "Niederlande",
+      DE: "Deutschland",
+      US: "USA",
+      WORLD: "Welt",
+    },
   },
   objections: {
     heading: "Einwände und Antworten",
@@ -356,7 +365,7 @@ export const de: Translation = {
       {
         claim: "Humanismus ist auch nur ein Glaube.",
         answer:
-          "Das Wort „glauben“ hat zwei Bedeutungen. Wer sagt „ich glaube, morgen regnet es“, meint eine Vermutung, die sich an Belegen orientiert und sich ändern lässt. Religiöser Glaube meint dagegen meist eine Gewissheit, die nicht von Belegen abhängt. Humanistische Überzeugungen gehören zur ersten Art: Sie sollen sich ändern, wenn die Gründe sich ändern. Richtig an dem Einwand ist, dass auch Humanisten Grundentscheidungen treffen, die sich nicht beweisen lassen, etwa dass jeder Mensch dieselbe Würde hat. Der Unterschied liegt darin, dass sie dafür Gründe angeben und sich nicht auf eine Offenbarung berufen.",
+          "Das Wort „glauben“ hat zwei Bedeutungen. Wer sagt „ich glaube, morgen regnet es“, meint eine Vermutung, die sich an Belegen orientiert und sich ändern lässt. Religiöser Glaube wird oft als Gewissheit verstanden, die nicht von Belegen abhängt; viele Theologinnen und Theologen beschreiben ihn allerdings als Vertrauen, das mit Vernunft vereinbar ist. Humanistische Überzeugungen gehören zur ersten Art: Sie sollen sich ändern, wenn die Gründe sich ändern. Richtig an dem Einwand ist, dass auch Humanisten Grundentscheidungen treffen, die sich nicht beweisen lassen, etwa dass jeder Mensch dieselbe Würde hat. Der Unterschied liegt darin, dass sie dafür Gründe angeben und sich nicht auf eine Offenbarung berufen.",
       },
       {
         claim: "Wissenschaft kann keine Werte begründen.",
@@ -552,7 +561,7 @@ export const de: Translation = {
       },
       {
         author: "A. C. Grayling",
-        title: "Das gute Buch",
+        title: "The Good Book. A Secular Bible",
         year: "2011",
         note: "Eine säkulare Sammlung von Lebensweisheit aus Philosophie und Literatur statt Offenbarung.",
       },
@@ -625,7 +634,7 @@ export const de: Translation = {
     },
     privacy: {
       heading: "Datenschutzerklärung",
-      updated: "Stand: Juni 2026",
+      updated: "Stand: November 2026",
       blocks: [
         {
           title: "Verantwortlicher",
@@ -633,7 +642,11 @@ export const de: Translation = {
         },
         {
           title: "Hosting",
-          body: "Diese Website wird bei Lovable (lovable.dev, betrieben auf Vercel-Infrastruktur) gehostet. Beim Aufruf verarbeitet der Anbieter technisch notwendige Zugriffsdaten (z. B. IP-Adresse, Zeitpunkt) in Server-Logfiles auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.",
+          body: "Diese Website wird bei Lovable (lovable.dev) gehostet und über das Netz von Cloudflare ausgeliefert. Beim Aufruf verarbeitet der Anbieter technisch notwendige Zugriffsdaten (z. B. IP-Adresse, Zeitpunkt) in Server-Logfiles auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.",
+        },
+        {
+          title: "Nutzungs- und Fehlerdaten (Lovable)",
+          body: "Lovable bindet beim Ausliefern ein eigenes Skript ein (Pfad /__l5e/). Es meldet an Lovable, welche Seite aufgerufen wurde, von welcher Seite du kamst (Referrer), angeklickte Elemente (Art und Position, keine Inhalte), Ladezeiten und technische Fehler. Formulareingaben werden dabei maskiert; Cookies setzt das Skript nicht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (stabiler Betrieb und Fehlerbehebung).",
         },
         {
           title: "Schriftarten",
@@ -649,7 +662,7 @@ export const de: Translation = {
         },
         {
           title: "Kontaktformular",
-          body: "Nutzt du das Kontaktformular, werden die eingegebenen Daten (Name, E-Mail, Nachricht) zur Bearbeitung deiner Anfrage verarbeitet (Art. 6 Abs. 1 lit. a und b DSGVO). Der Versand erfolgt über den Dienstleister Web3Forms; die Daten werden nicht für Werbung genutzt.",
+          body: "Nutzt du das Kontaktformular, werden die eingegebenen Daten (Name, E-Mail, Nachricht) zur Bearbeitung deiner Anfrage verarbeitet (Art. 6 Abs. 1 lit. a und b DSGVO). Der Versand erfolgt über den Dienstleister Web3Forms (web3forms.com), der die Nachricht als Auftragsverarbeiter per E-Mail an uns weiterleitet; die Daten werden nicht für Werbung genutzt. Näheres zu Speicherort und Speicherdauer steht in der Datenschutzerklärung von Web3Forms.",
         },
         {
           title: "Deine Rechte",

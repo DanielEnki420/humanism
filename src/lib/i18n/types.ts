@@ -1,5 +1,7 @@
 // Typen und Sprachliste für die mehrsprachigen Inhalte (DE / EN / IT).
 
+import type { PewRegionId } from "@/content/pew";
+
 export const LANGUAGES = ["de", "en", "it"] as const;
 export type Lang = (typeof LANGUAGES)[number];
 
@@ -103,7 +105,8 @@ export type Translation = {
     worldNote: string;
     chartSource: string;
     unit: string;
-    regions: string[];
+    regionLabel: string;
+    regions: Record<PewRegionId, string>;
   };
   objections: { heading: string; intro: string; items: ObjectionItem[] };
   quiz: {
