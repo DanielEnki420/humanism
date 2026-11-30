@@ -39,7 +39,7 @@ Das Erscheinungsbild ist unverändert, mit zwei bewussten Ausnahmen: Das Gold im
 | # | Auftrag | Ergebnis |
 |---|---|---|
 | 1 | Befunde gegen Git-Stand verifizieren | Kein Befundbericht vorhanden; Aufträge 2–10 einzeln geprüft (siehe unten). |
-| 2 | Vitest, Playwright, axe, GitHub Actions | Umgesetzt (Abschnitt 5). Der Workflow ist noch **nicht auf GitHub gelaufen**, weil der Branch nicht gepusht ist. |
+| 2 | Vitest, Playwright, axe, GitHub Actions | Umgesetzt (Abschnitt 5). Erster CI-Lauf auf GitHub am 30.11.2026 grün (Run 46383615363). |
 | 3 | Kontaktformular | Bestätigt: keine Längenlimits, kein Timeout, Einwilligung ohne Feldnamen, HTTP-Status ungeprüft. Behoben (Abschnitt 3.2). |
 | 4 | Umami und Lovable-Telemetrie | Neu: Lovable fügt live ein eigenes Tracking-Skript ein, das nicht in der Datenschutzerklärung stand (Abschnitt 3.3). |
 | 5 | Singer, Popper, Peer-Review, Atheismus, Glaube | Alle fünf bestätigt und korrigiert, dazu sechs weitere Stellen (Abschnitt 4). |
@@ -238,7 +238,7 @@ Alle Zahlen stammen aus Läufen vom 30.11.2026 auf dem letzten Commit des Branch
 - **Job „audit“:** `bun audit --audit-level=high` (schlägt bei hohen oder kritischen Befunden fehl).
 - Bun ist auf 1.4.4 gepinnt, die Installation läuft mit `--frozen-lockfile`.
 - Actions sind per Major-Tag eingebunden, nicht per Commit-SHA (Empfehlung: auf SHAs umstellen).
-- **Noch nie auf GitHub ausgeführt.**
+- Erster Lauf am 30.11.2026 grün: Audit-Job 9 s, Prüf-Job 1 min 9 s (https://github.com/DanielEnki420/humanism/actions/runs/46383615363). Hinweis von GitHub: `actions/checkout@v4` und `actions/setup-node@v4` laufen noch auf Node 20 (veraltet).
 
 ## 6. Quellenregister und Lizenzen
 
@@ -282,7 +282,7 @@ Alle Zahlen stammen aus Läufen vom 30.11.2026 auf dem letzten Commit des Branch
 | 4 | Keine CSP und kein Clickjacking-Schutz live | mittel | Bei Lovable anfragen bzw. eigene Domain mit eigenen Headern |
 | 5 | E2E testet die Node-Laufzeit, nicht Cloudflare Workers | niedrig–mittel | Nach dem Merge Live-Seite kurz durchklicken; optional `wrangler dev` in CI |
 | 6 | Lovable baut evtl. mit eigener Auflösung der Abhängigkeiten; KI-Bearbeitungen in Lovable könnten `package.json` (Overrides) ändern | mittel | Nach dem Deploy die Version im Live-Build prüfen; Overrides nicht entfernen |
-| 7 | CI-Workflow noch nie gelaufen | niedrig | Nach dem Push den ersten Lauf ansehen |
+| 7 | Actions `checkout@v4`/`setup-node@v4` nutzen das veraltete Node 20 | niedrig | Auf die nächste Major-Version heben, möglichst per Commit-SHA |
 | 8 | Zitate und Literaturangaben nur teilweise geprüft | niedrig | Bei Gelegenheit Wortlaut am Original nachlesen und Status auf „verified“ setzen |
 | 9 | Kontaktformular: Schutz vor Massenversand nur per Honeypot und Web3Forms | niedrig | Bei Spam Cloudflare Turnstile oder hCaptcha ergänzen |
 | 10 | axe prüft nur den Ausgangszustand | niedrig | Bei Bedarf Tests für Quiz- und Formularzustände ergänzen |
@@ -306,7 +306,6 @@ Alle Zahlen stammen aus Läufen vom 30.11.2026 auf dem letzten Commit des Branch
 - Das Erscheinungsbild ist erhalten.
 
 **Was noch nicht erfüllt ist**
-- Die CI muss einmal auf GitHub laufen.
 - Die Datenschutztexte brauchen Daniels Freigabe.
 
 **Nicht gemergt, nicht deployt.** Merge in `main` (und damit das Live-Deployment über Lovable) nur nach Freigabe durch Daniel.
